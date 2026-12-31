@@ -172,6 +172,7 @@ const STUDIES = [
   { slug: "trip-memories",            file: "cs6-trip-memories.json",            card: "Revolut home redesign concept", img: "TrorWvIDo5zv1eS2h04sgSZOtJ8.webp" },
   { slug: "save-journey-redesign",    file: "cs7-save-journey-redesign.json",    card: "Redesigned the Save journey, boosting Autosave volume 5–6×", img: "cs7-hero.webp" },
   { slug: "rightmove-partners",       file: "cs8-rightmove-partners.json",       card: "Designed a trust layer for a two-sided marketplace", img: "cs8-hero.webp" },
+  { slug: "heatingsites",             file: "cs9-heatingsites.json",             card: "A website product for small heating companies", img: "cs9-hero.webp", side: true },
 ];
 
 /* ---------- the shelf: each case study is a book ---------- */
@@ -183,6 +184,7 @@ const BOOKS = {
   "client-portal":            { short: "The Client Portal",          outcome: "40% less onboarding effort",  bg: "#d29a3a", ink: "#23180a", acc: "#23180a", style: "band", pos: "35% 50%", h: 288 },
   "wealth-management-system": { short: "The Governed Rebalance",     outcome: "AI suggests, advisors decide", bg: "#2c4366", ink: "#e9eef7", acc: "#9fc1ff", style: "band", pos: "50% 55%", h: 308 },
   "portfolio-health":         { short: "Portfolio Health",           outcome: "Risk explained, no advice",   bg: "#5d6a33", ink: "#f2f1dc", acc: "#dfe39a", style: "band", pos: "55% 35%", h: 292 },
+  "heatingsites":             { short: "Heating Sites",              outcome: "Founder side project",        bg: "#231d5e", ink: "#f1efff", acc: "#f26b2a", style: "band", pos: "50% 40%", h: 300 },
   "trip-memories":            { short: "Trip Memories",              outcome: "Revolut concept",             bg: "#e6e1d3", ink: "#1d1d24", acc: "#c4572d", style: "band", pos: "50% 45%", h: 300 },
 };
 const bookLength = (file) => fs.readFileSync(path.join(ROOT, "content", file), "utf8").length;
@@ -203,6 +205,20 @@ function bookPages(study, base) {
     if (im && !cur.img && !/\.(mp4|webm|mov)$/i.test(im)) cur.img = IMG(im, base);
   }
   return secs.filter((x) => x.text).slice(0, 5).map((x) => ({ ...x, text: x.text.length > 300 ? x.text.slice(0, 297).replace(/\s+\S*$/, "") + "…" : x.text }));
+}
+
+function sideCards(d, base, cls) {
+  const side = d.side;
+  if (!side || !side.items?.length) return "";
+  return side.items.map((p) => `<a class="${cls}" href="${base}work/${p.slug}.html">
+      <span class="sd-shot"><img src="${IMG(p.img, base)}" alt="${esc(p.title)}" loading="lazy"></span>
+      <span class="sd-body">
+        <span class="sd-tag">${esc(p.meta)}</span>
+        <span class="sd-title serif">${esc(p.title)}</span>
+        <span class="sd-desc">${esc(p.desc)}</span>
+        <span class="sd-go">View case study &rarr;</span>
+      </span>
+    </a>`).join("");
 }
 
 const onShelf = (list) => list.filter((p) => p.shelf !== false);
@@ -421,6 +437,14 @@ function buildHome() {
     <p class="earlier-w more-w reveal"><span>Also on file</span>${offShelfLinks(d.featured.projects, base)}</p>
   </section>
 
+  ${d.side ? `<section class="wall-sec" id="side">
+    <div class="wall-in">
+      <h2 class="wall-h serif reveal">${esc(d.side.titleWall || d.side.title)}</h2>
+      <p class="wall-p reveal">${esc(d.side.intro)}</p>
+      ${sideCards(d, base, "side-w reveal")}
+    </div>
+  </section>` : ""}
+
   <section class="wall-sec" id="praise">
     <div class="wall-in">
       <h2 class="wall-h serif reveal">Notes left by people I&rsquo;ve worked with</h2>
@@ -459,7 +483,7 @@ function buildHome() {
 <script type="application/json" id="books-data">${bookData}</script>`;
 
   return shell({
-    title: "Chun-Chuan Lin — Product designer for complex, regulated financial products",
+    title: "Chun-Chuan Lin — Product designer for complex, high-stakes products",
     desc: h.sub,
     body,
     base,
@@ -577,6 +601,10 @@ function buildClassic() {
     <div class="projects">${projects}</div>
     <p class="earlier reveal">${esc(d.featured.earlierNote).replace("&rarr; Get in touch", `<a href="mailto:${EMAIL}">Get in touch &rarr;</a>`).replace("→ Get in touch", `<a href="mailto:${EMAIL}">Get in touch &rarr;</a>`)}</p>
     <p class="earlier more-c reveal"><span>Also on file</span>${offShelfLinks(d.featured.projects, base)}</p>
+    ${d.side ? `<div class="side-c" id="side">
+      <div class="section-head reveal"><h2 class="serif split">${splitWords(d.side.title)}</h2><p>${esc(d.side.intro)}</p></div>
+      ${sideCards(d, base, "side-card reveal")}
+    </div>` : ""}
   </div>
 </section>
 
@@ -613,7 +641,7 @@ function buildClassic() {
     spinBadge("cursor-badge-view", "CLICK TO VIEW", null);
 
   return shell({
-    title: "Chun-Chuan Lin — Product designer for complex, regulated financial products",
+    title: "Chun-Chuan Lin — Product designer for complex, high-stakes products",
     desc: h.sub,
     body,
     base,
@@ -902,7 +930,7 @@ function buildStudy(study, idx) {
   const order = onShelf(C("home.json").featured.projects);
   const pos = order.findIndex((p) => p.slug === study.slug);
   const chNum = String(pos + 1).padStart(2, "0");
-  const chLabel = pos < 0 ? "From the archive" : `Chapter ${chNum}`;
+  const chLabel = study.side ? "Side project" : pos < 0 ? "From the archive" : `Chapter ${chNum}`;
   const book = BOOKS[study.slug];
   const nextP = order[(pos + 1) % order.length];
   const prevP = order[(Math.max(pos, 0) - 1 + order.length) % order.length];

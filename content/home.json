@@ -2,10 +2,10 @@
   "meta": {"fonts": ["Merriweather (serif display)", "Inter (body)"], "bodyBg": "#1A1A26", "note": "hero dark, content sections light/cream"},
   "nav": {"name": "Chun-Chuan Lin", "logo": "ZoILuZUUzq1dYKgV54Ge7Sz8FY.webp", "links": [["My CV","https://drive.google.com/file/d/1oNs0wJNy0Ehd9rT3fSROXO7B89IPfbKE/view?usp=sharing"],["LinkedIn","https://www.linkedin.com/in/chun-chuan-lin/"],["Medium","https://chunchuanlin.medium.com/"]]},
   "hero": {
-    "heading": "Designing clarity for complex, regulated financial products",
+    "heading": "Designing clarity for complex, high-stakes products",
     "emphasisWord": "clarity",
-    "sub": "Turning complex workflows and data-heavy systems into clear, usable experiences.",
-    "kicker": "14+ yrs designing digital products · Multi-role platforms · Design systems · B2B & B2C · London",
+    "sub": "Turning complex workflows, multi-role platforms and data-heavy systems into clear products people trust.",
+    "kicker": "14+ yrs designing digital products · Multi-role platforms · Design systems · B2B SaaS & B2C · Founder of a side product · London",
     "cta": ["Explore case studies", "#featured-work"],
     "clientLogos": [
       ["ESG Book", "WaZQpNPN1t4JtiHF8fiXEEZxjs.webp"],
@@ -40,6 +40,14 @@
       {"hidden":true,"shelf":false,"slug":"rightmove-partners","size":"lg","img":"cs8-feature-card.webp","title":"Designed a trust layer for how Rightmove matches agents with sellers","desc":"Replaced a list of pre-ticked, paid agents with a ranking sellers can understand, plus a profile showing agents how to earn their place. Self-directed concept with a clickable prototype.","meta":"Proptech · Two-sided marketplace · 2026"}
     ],
     "earlierNote": "Earlier work spans consumer apps, B2B platforms, and enterprise systems across healthcare, hardware, and sustainability. Available on request. → Get in touch"
+  },
+  "side": {
+    "title": "Side projects",
+    "titleWall": "Side projects, built end to end",
+    "intro": "Products I run myself, outside my day job. I own the strategy, design, code and sales, which keeps me close to what each decision costs.",
+    "items": [
+      {"slug":"heatingsites","img":"cs9-feature-card.webp","title":"Heating Sites: a website product that quotes and books work for small heating companies","desc":"One product, many clients: instant quotes, online booking and yearly service reminders, plus an admin where the sales pipeline is part of the product.","meta":"B2B product · Founder · Strategy, design & code · 2026"}
+    ]
   },
   "testimonials": {
     "title": "People love working with me",
