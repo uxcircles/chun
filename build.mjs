@@ -207,20 +207,6 @@ function bookPages(study, base) {
   return secs.filter((x) => x.text).slice(0, 5).map((x) => ({ ...x, text: x.text.length > 300 ? x.text.slice(0, 297).replace(/\s+\S*$/, "") + "…" : x.text }));
 }
 
-function sideCards(d, base, cls) {
-  const side = d.side;
-  if (!side || !side.items?.length) return "";
-  return side.items.map((p) => `<a class="${cls}" href="${base}work/${p.slug}.html">
-      <span class="sd-shot"><img src="${IMG(p.img, base)}" alt="${esc(p.title)}" loading="lazy"></span>
-      <span class="sd-body">
-        <span class="sd-tag">${esc(p.meta)}</span>
-        <span class="sd-title serif">${esc(p.title)}</span>
-        <span class="sd-desc">${esc(p.desc)}</span>
-        <span class="sd-go">View case study &rarr;</span>
-      </span>
-    </a>`).join("");
-}
-
 const onShelf = (list) => list.filter((p) => p.shelf !== false);
 const offShelfLinks = (list, base) =>
   list.filter((p) => p.shelf === false && !p.hidden).map((p) => `<a href="${base}work/${p.slug}.html">${esc(BOOKS[p.slug].short)}</a>`).join("");
@@ -435,15 +421,8 @@ function buildHome() {
     <div class="faceout" id="shelf">${faceOut}</div>
     <p class="earlier-w reveal">${esc(d.featured.earlierNote).replace("→ Get in touch", `<a href="mailto:${EMAIL}">Get in touch &rarr;</a>`)}</p>
     <p class="earlier-w more-w reveal"><span>Also on file</span>${offShelfLinks(d.featured.projects, base)}</p>
+    ${d.side ? `<p class="earlier-w more-w side-w reveal" id="side"><span>Side project</span>${d.side.items.map((p) => `<a href="${base}work/${p.slug}.html">${esc(BOOKS[p.slug].short)}</a><em>${esc(p.note)}</em>`).join("")}</p>` : ""}
   </section>
-
-  ${d.side ? `<section class="wall-sec" id="side">
-    <div class="wall-in">
-      <h2 class="wall-h serif reveal">${esc(d.side.titleWall || d.side.title)}</h2>
-      <p class="wall-p reveal">${esc(d.side.intro)}</p>
-      ${sideCards(d, base, "side-w reveal")}
-    </div>
-  </section>` : ""}
 
   <section class="wall-sec" id="praise">
     <div class="wall-in">

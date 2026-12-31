@@ -43,10 +43,9 @@
   },
   "side": {
     "title": "Side projects",
-    "titleWall": "Side projects, built end to end",
     "intro": "Products I run myself, outside my day job. I own the strategy, design, code and sales, which keeps me close to what each decision costs.",
     "items": [
-      {"slug":"heatingsites","img":"cs9-feature-card.webp","title":"Heating Sites: a website product that books jobs for heating firms","desc":"One product, many clients. Instant quotes, online booking and yearly reminders, with the sales pipeline built into the admin.","meta":"B2B SaaS · Founder project · 2026"}
+      {"slug":"heatingsites","img":"cs9-feature-card.webp","title":"Heating Sites: a website product that books jobs for heating firms","desc":"One product, many clients. Instant quotes, online booking and yearly reminders, with the sales pipeline built into the admin.","meta":"B2B SaaS · Founder project · 2026","note":"a B2B product I founded, designed and built"}
     ]
   },
   "testimonials": {
