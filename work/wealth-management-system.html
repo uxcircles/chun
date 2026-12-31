@@ -54,15 +54,20 @@
       <p class="ch-num hero-gate"><span>Chapter 04</span><span>The Governed Rebalance</span></p>
       <h1 class="serif split hero-title"><span class="w">Designing</span> <span class="w">a</span> <span class="w">governed</span> <span class="w">wealth</span> <span class="w">management</span> <span class="w">system</span> <span class="w">—</span> <span class="w">portfolio</span> <span class="w">rebalancing</span> <span class="w">as</span> <span class="w">a</span> <span class="w">decision</span> <span class="w">architecture</span></h1>
       <p class="sub hero-gate">Informed by 7 years of building governed wealth management systems at Y TREE — where I led the design of portfolio rebalancing tools managing over £9b in client assets. This case study presents a portfolio rebalancing system for advisors managing UHNW clients, where every decision must be explainable, auditable, and mandate-aligned. Specific client data and proprietary product details have been abstracted.</p>
-      <p class="meta hero-gate">Mar 2026 · Research, UX and UI design</p>
+      <p class="meta hero-gate">Mar 2026 · Research, UX and UI design · Coded prototype</p>
     </div>
   </header>
 
   <div class="cs-body">
-    <aside class="toc"><nav aria-label="Sections"><ol><li><a href="#sec-discovery-0">Discovery</a></li><li><a href="#sec-the-architecture-1">The architecture</a></li><li><a href="#sec-key-design-decisions-2">Key design decisions</a></li><li><a href="#sec-reflection-3">Reflection</a></li></ol></nav></aside>
+    <aside class="toc"><nav aria-label="Sections"><ol><li><a href="#sec-overview-0">Overview</a></li><li><a href="#sec-discovery-1">Discovery</a></li><li><a href="#sec-the-architecture-2">The architecture</a></li><li><a href="#sec-key-design-decisions-3">Key design decisions</a></li><li><a href="#sec-reflection-4">Reflection</a></li></ol></nav></aside>
     <div class="cs-content">
-      <section class="cs-section" id="sec-discovery-0">
+      <section class="cs-section" id="sec-overview-0">
   <span class="num">01</span>
+  <h2 class="divider serif split"><span class="w">Overview</span></h2>
+  <p class="cta-row reveal"><a class="btn btn-solid" href="../prototype/wealth/" target="_blank" rel="noopener">Try the working prototype <span class="arrow">→</span></a></p>
+</section>
+<section class="cs-section" id="sec-discovery-1">
+  <span class="num">02</span>
   <h2 class="divider serif split"><span class="w">Discovery</span></h2>
   <h3 class="sub serif reveal">Problem framing</h3>
 <p class="lead reveal">This isn't a dashboard problem. It's a decision governance problem.</p>
@@ -90,8 +95,8 @@
 <p class="text reveal">Portfolio rebalancing scored highest across all three dimensions: financial impact, cross-team dependency, and regulatory sensitivity. It was also the workflow where the current process was most fragmented — advisors were managing drift detection and suitability reporting manually in Excel.</p>
 <figure class="reveal full"><img src="../assets/img/x9WH2NC8tBtmjR3SEHw8lYLTRI.webp" alt="" loading="lazy"></figure>
 </section>
-<section class="cs-section" id="sec-the-architecture-1">
-  <span class="num">02</span>
+<section class="cs-section" id="sec-the-architecture-2">
+  <span class="num">03</span>
   <h2 class="divider serif split"><span class="w">The</span> <span class="w">architecture</span></h2>
   <h3 class="sub serif reveal">Workflow</h3>
 <p class="lead reveal">From drift to decision — an 8-step governed workflow</p>
@@ -123,15 +128,18 @@
 <p class="text reveal">Once the client approves the rebalancing proposal, the system generates the corresponding trade orders and routes them into the trading operations queue. This screen gives the back-office team a real-time view of all in-progress trades across clients — with status tabs for pending approval, awaiting scheduling, scheduled, due for execution, and order submitted. Each trade row carries the full context needed for execution: instrument, ISIN, action, amount, tax wrapper, approval date, and requested execution window.</p>
 <div class="dd reveal"><b>Design decision</b><p>The status pipeline at the top isn't just a summary — it's the primary navigation affordance. Back-office operators work through trades sequentially by status, not by client. Surfacing the count at each stage lets them triage at a glance without opening individual records. This mirrors how trading desks actually operate: by queue priority, not by relationship.</p></div>
 <figure class="reveal full"><img src="../assets/img/ljZqY1W1dbwhdcLBtkpyiuiurM.webp" alt="" loading="lazy"></figure>
+<h3 class="sub serif reveal">Try the full workflow</h3>
+<p class="text reveal">I built the system as a working prototype so the decision architecture can be tested, not just viewed. Follow one advisory rebalance end to end: diagnose Henry Clarke's drift, amend the AI proposal and watch the compliance checks re-run live, request sign-off, send the suitability report, approve it as the client on mobile, then fulfil the trades as operations. Every step lands on one audit trail.</p>
+<p class="cta-row reveal"><a class="btn btn-solid" href="../prototype/wealth/" target="_blank" rel="noopener">Open the prototype <span class="arrow">→</span></a></p>
 </section>
-<section class="cs-section" id="sec-key-design-decisions-2">
-  <span class="num">03</span>
+<section class="cs-section" id="sec-key-design-decisions-3">
+  <span class="num">04</span>
   <h2 class="divider serif split"><span class="w">Key</span> <span class="w">design</span> <span class="w">decisions</span></h2>
   <h3 class="sub serif reveal">Three decisions that shaped the system</h3>
 <div class="cards  reveal"><div class="mini"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><b>Decision 1 — Why not full automation?</b><span>The system could technically execute rebalancing without advisor input. We chose not to. In a regulated advisory context, automation without oversight creates liability — and erodes the trust relationship between advisor and client. The design keeps humans in the loop at every consequential step.</span></div><div class="mini"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><b>Decision 2 — Why embed compliance inline, not as a final gate?</b><span>A compliance check at the end of a workflow is a blocker. A compliance check during construction is a tool. Moving validation inline reduced proposal rejection rates and gave advisors confidence to iterate faster.</span></div><div class="mini"><svg class="mini-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><b>Decision 3 — Why treat the suitability report as part of the same tool?</b><span>Previously, advisors would build a recommendation in one system and re-create the client communication in another. Unifying these into a single flow eliminated a critical failure point and reduced preparation time significantly.</span></div></div>
 </section>
-<section class="cs-section" id="sec-reflection-3">
-  <span class="num">04</span>
+<section class="cs-section" id="sec-reflection-4">
+  <span class="num">05</span>
   <h2 class="divider serif split"><span class="w">Reflection</span></h2>
   <h3 class="sub serif reveal">What I learned</h3>
 <p class="lead reveal">The hardest part wasn't the UI — it was defining what &quot;done&quot; looks like</p>
