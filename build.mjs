@@ -603,7 +603,15 @@ function buildClassic() {
     <p class="earlier more-c reveal"><span>Also on file</span>${offShelfLinks(d.featured.projects, base)}</p>
     ${d.side ? `<div class="side-c" id="side">
       <div class="section-head reveal"><h2 class="serif split">${splitWords(d.side.title)}</h2><p>${esc(d.side.intro)}</p></div>
-      ${sideCards(d, base, "side-card reveal")}
+      <div class="projects">${d.side.items.map((p) => `<a class="project lg reveal" href="work/${p.slug}.html" data-cursor-badge="cursor-badge-view">
+      <div class="shot"><img src="${IMG(p.img, base)}" alt="${esc(p.title)}" loading="lazy"></div>
+      <div class="body">
+        <span class="tag">${esc(p.meta)}</span>
+        <h3 class="serif">${esc(p.title)}</h3>
+        <p>${esc(p.desc)}</p>
+        <span class="more">View case study ${ARROW}</span>
+      </div>
+    </a>`).join("")}</div>
     </div>` : ""}
   </div>
 </section>
