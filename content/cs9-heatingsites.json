@@ -1,68 +1,363 @@
 [
-  {"tag": "H4", "text": "Chun-Chuan Lin"},
-  {"toc": ["Summary", "The problem", "Product strategy", "The product", "Sales as a product", "What I'd measure", "Reflection"]},
-  {"tag": "H1", "text": "Heating Sites: a website product that quotes and books work for small heating companies"},
-  {"tag": "H5", "text": "A side project I run as a founder. I set the strategy, designed and built the product, and designed how it gets sold: a system that turns any prospect's details into a branded preview of their own site."},
-  {"tag": "text", "text": "Dec 2026 | Side project · Founder · Product strategy, design, code, go-to-market"},
-  {"img": "cs9-hero.webp"},
-
-  {"tag": "H1", "text": "Summary"},
-  {"tag": "text", "text": "Small heating companies (2 to 15 engineers) lose work to the phone. They're under a boiler when a customer calls, they write quotes in the evening, and their yearly service customers drift away. Heating Sites is a website plus an admin that answers for them: customers get a fixed price, book a visit and are reminded next year."},
-  {"tag": "text", "text": "It's one product sold to many companies. Each client gets their own copy, set up from one admin: brand, colours, services, prices and content. The same admin runs the sales pipeline, so the way I find clients is part of the product too."},
-  {"item": ["🧭 Role", "Founder. Strategy, research, product and visual design, front end and back end, pricing and sales copy"]},
-  {"item": ["🧱 Built with", "Cloudflare Workers, D1 and R2. Server-rendered HTML, no front-end build step"]},
-  {"item": ["⚡ Quality bar", "Lighthouse mobile scores of 98 to 100 for performance, and 100 for accessibility, best practices and SEO"]},
-  {"item": ["📍 Stage", "Sales page and demo are live. No client results to report yet"]},
-  {"cta": ["See heatingsites.co.uk", "https://heatingsites.co.uk/"]},
-
-  {"tag": "H1", "text": "The problem"},
-  {"tag": "H2", "text": "Good engineers lose work to the phone"},
-  {"tag": "text", "text": "It started as a redesign for one heating company. The site looked dated, but the bigger cost was elsewhere: every quote needed a call or a visit, and a call missed during a job was a lead lost to whoever picked up first."},
-  {"item": ["📞 Missed calls on a job", "By the time they call back, the customer has booked someone else"]},
-  {"item": ["🌙 Quotes in the evening", "Visits and write-ups for people who were only comparing prices"]},
-  {"item": ["🔁 Services that never come back", "Customers forget the yearly service until the boiler breaks"]},
-  {"tag": "text", "text": "The options they already had each fixed one part. Lead sites charge per enquiry and put you in a list next to competitors. DIY builders give you a page but no pricing or booking. Agencies can build it, but every price change becomes an invoice."},
-  {"img": "cs9-compare.webp", "cap": "The comparison on the sales page. Each row is a gap in one of the usual options."},
-
-  {"tag": "H1", "text": "Product strategy"},
-  {"tag": "H2", "text": "Three decisions that shaped everything else"},
-  {"tag": "text", "text": "Most of my time went into choosing what not to build. I keep a decision log in the repo with the date of each call, so I can see what I'd have to undo if I changed my mind."},
-  {"dd": "One trade, not every trade. I built it for heating companies only. Five services (new boilers, repairs, servicing, heat pumps, EV chargers) can each be switched off. Going narrow meant the quote questions, prices and copy could be specific enough to sound like the client, not like a template."},
-  {"dd": "One copy per client, not a shared platform. Each client gets their own deployment and database. It costs a little more to run, but a client's data never shares a database with a competitor's, and one client's changes can't break another's site. When there are enough clients, the setup checklist shows what to automate first."},
-  {"dd": "A price in minutes, not a perfect quote. Customers answer picture questions and see a fixed \"from\" price. I left out postcode address lookup and paid captchas for now: both cost money per use, and neither was the reason anyone lost a job."},
-  {"tag": "text", "text": "Pricing followed the same logic: a monthly fee with no set-up cost and no fee per enquiry, because a fee per lead grows as the business does, which is what makes lead sites expensive."},
-
-  {"tag": "H1", "text": "The product"},
-  {"tag": "H2", "text": "What the customer sees"},
-  {"tag": "text", "text": "The quote flow asks about the home in pictures, not in heating terms. Safety comes first: the repair flow shows the gas emergency number above the first question. Bookings show only mornings or afternoons the team still has free, and skip bank holidays."},
-  {"img": "cs9-quote.webp", "cap": "The repair flow. Picture answers tell the engineer the fault before they call back."},
-  {"tag": "H2", "text": "What the owner sees"},
-  {"tag": "text", "text": "The admin is built for someone who runs the business from a van. Enquiries come with the answers, the price shown and a map link. Marking a job as booked sends the customer a confirmation and a reminder the evening before."},
-  {"img": "cs9-dashboard.webp", "cap": "The admin dashboard: new enquiries, upcoming visits and where this month's work came from. Demo data."},
-  {"tag": "text", "text": "Service reminders turn one job into a yearly one. When a service or install is marked complete, the customer joins a list. Eleven months later they get an email with a button that opens the booking form with their details filled in. Owners can import their existing customers from a spreadsheet on day one."},
-  {"img": "cs9-reminders.webp", "cap": "Service reminders. The warning at the top appears until the client's email sending is set up, so nobody assumes reminders are going out when they aren't."},
-  {"tag": "H2", "text": "Changes without an agency"},
-  {"tag": "text", "text": "Prices, products, FAQs, reviews and photos all live in the admin. Brand settings offer eight ready-made colour sets, and warn if a custom colour is too light to read. Turning off a service removes it from menus, quotes, FAQs and the sitemap at once."},
-
-  {"tag": "H1", "text": "Sales as a product"},
-  {"tag": "H2", "text": "The fastest way to sell a website is to show someone theirs"},
-  {"tag": "text", "text": "Owners of small trade businesses don't read feature lists. So the sales step I designed is a preview: I enter a prospect's name, number, area, colours and services, and they get a link to the whole site as if it were already theirs."},
-  {"img": "cs9-preview-edit.webp", "cap": "Creating a preview. Prices can be set to theirs so the quotes look real. Demo data."},
-  {"compare": ["Demo brand: the base site, Hearthwell, a made-up company", "Prospect preview: the same site, with a prospect's name, phone and colours", "cs9-brand-a.webp", "cs9-brand-b.webp"]},
-  {"tag": "text", "text": "Previews are safe to send. Nothing a visitor submits is saved or emailed, search engines are told to ignore them, and each one lives on its own address. Prospects can also ask for one from the sales page, and their request lands in the same list."},
-  {"img": "cs9-previews.webp", "cap": "The sales pipeline lives in the product's admin: requested, draft, sent, replied, won or lost, with views per preview. Opening a link from the admin doesn't count as a view. Demo data."},
-  {"dd": "I put the pipeline inside the product, not in a CRM. The preview, its status and whether the prospect opened it sit in one row. Views tell me when to follow up, and the same code that makes a preview later becomes the client's real site."},
-
-  {"tag": "H1", "text": "What I'd measure"},
-  {"tag": "text", "text": "It's early, so I'm not reporting outcomes. These are the measures I set before launch, so I can't move the goalposts later:"},
-  {"bullets": [
-    "Sales: preview sent to opened, opened to reply, reply to won",
-    "For clients: share of enquiries that arrive with a price already seen, and calls missed before and after",
-    "Repeat work: bookings that come from service reminders",
-    "Cost to serve: time spent per client per month on changes I make for them"
-  ]},
-
-  {"tag": "H1", "text": "Reflection"},
-  {"tag": "text", "text": "Running this end to end changed how I work as a designer. When you also own pricing, support and sales, every feature has a cost you feel. Most of the good decisions here were things I chose not to build yet."},
-  {"tag": "text", "text": "It's also the clearest example of how I like to lead: find the real problem behind the brief, make a few decisions that are hard to reverse with care, write them down, and keep the rest cheap to change."}
+  {
+    "tag": "H4",
+    "text": "Chun-Chuan Lin"
+  },
+  {
+    "toc": [
+      "Summary",
+      "The problem",
+      "Product strategy",
+      "The product",
+      "Sales as a product",
+      "Business strategy",
+      "Success metrics",
+      "Reflection"
+    ]
+  },
+  {
+    "tag": "H1",
+    "text": "Heating Sites: a website product that quotes and books work for small heating companies"
+  },
+  {
+    "tag": "H5",
+    "text": "A side project I run as a founder. I set the strategy, designed and built the product, and designed how it gets sold: a system that turns any prospect's details into a branded preview of their own site."
+  },
+  {
+    "tag": "text",
+    "text": "Dec 2026 | Side project · Founder · Product strategy, design, code, go-to-market"
+  },
+  {
+    "img": "cs9-hero.webp"
+  },
+  {
+    "tag": "H1",
+    "text": "Summary"
+  },
+  {
+    "tag": "text",
+    "text": "Small heating companies (2 to 15 engineers) lose work to the phone. They're under a boiler when a customer calls, they write quotes in the evening, and their yearly service customers drift away. Heating Sites is a website plus an admin that answers for them: customers get a fixed price, book a visit and are reminded next year."
+  },
+  {
+    "tag": "text",
+    "text": "It's one product sold to many companies. Each client gets their own copy, set up from one admin: brand, colours, services, prices and content. The same admin runs the sales pipeline, so the way I find clients is part of the product too."
+  },
+  {
+    "item": [
+      "🧭 Role",
+      "Founder. Strategy, research, product and visual design, front end and back end, pricing and sales copy"
+    ]
+  },
+  {
+    "item": [
+      "🧩 Built with",
+      "Cloudflare Workers, D1 and R2. Server-rendered HTML, no front-end build step"
+    ]
+  },
+  {
+    "item": [
+      "📊 Quality bar",
+      "Lighthouse mobile scores of 98 to 100 for performance, and 100 for accessibility, best practices and SEO"
+    ]
+  },
+  {
+    "item": [
+      "🚦 Stage",
+      "Sales page and demo are live. No client results to report yet"
+    ]
+  },
+  {
+    "cta": [
+      "See heatingsites.co.uk",
+      "https://heatingsites.co.uk/"
+    ]
+  },
+  {
+    "tag": "H1",
+    "text": "The problem"
+  },
+  {
+    "tag": "H2",
+    "text": "Good engineers lose work to the phone"
+  },
+  {
+    "tag": "text",
+    "text": "It started as a redesign for one heating company. The site looked dated, but the bigger cost was elsewhere: every quote needed a call or a visit, and a call missed during a job was a lead lost to whoever picked up first."
+  },
+  {
+    "item": [
+      "🕰️ Missed calls on a job",
+      "By the time they call back, the customer has booked someone else"
+    ]
+  },
+  {
+    "item": [
+      "📂 Quotes in the evening",
+      "Visits and write-ups for people who were only comparing prices"
+    ]
+  },
+  {
+    "item": [
+      "🔗 Services that never come back",
+      "Customers forget the yearly service until the boiler breaks"
+    ]
+  },
+  {
+    "tag": "text",
+    "text": "The options they already had each fixed one part. Lead sites charge per enquiry and put you in a list next to competitors. DIY builders give you a page but no pricing or booking. Agencies can build it, but every price change becomes an invoice."
+  },
+  {
+    "img": "cs9-compare.webp",
+    "cap": "The comparison on the sales page. Each row is a gap in one of the usual options."
+  },
+  {
+    "tag": "H1",
+    "text": "Product strategy"
+  },
+  {
+    "tag": "H2",
+    "text": "Three decisions that shaped everything else"
+  },
+  {
+    "tag": "text",
+    "text": "Most of my time went into choosing what not to build. I keep a decision log in the repo with the date of each call, so I can see what I'd have to undo if I changed my mind."
+  },
+  {
+    "dd": "One trade, not every trade. I built it for heating companies only. Five services (new boilers, repairs, servicing, heat pumps, EV chargers) can each be switched off. Going narrow meant the quote questions, prices and copy could be specific enough to sound like the client, not like a template."
+  },
+  {
+    "dd": "One copy per client, not a shared platform. Each client gets their own deployment and database. It costs a little more to run, but a client's data never shares a database with a competitor's, and one client's changes can't break another's site. When there are enough clients, the setup checklist shows what to automate first."
+  },
+  {
+    "dd": "A price in minutes, not a perfect quote. Customers answer picture questions and see a fixed \"from\" price. I left out postcode address lookup and paid captchas for now: both cost money per use, and neither was the reason anyone lost a job."
+  },
+  {
+    "tag": "text",
+    "text": "Pricing followed the same logic: a monthly fee with no set-up cost and no fee per enquiry, because a fee per lead grows as the business does, which is what makes lead sites expensive."
+  },
+  {
+    "tag": "H1",
+    "text": "The product"
+  },
+  {
+    "tag": "H2",
+    "text": "What the customer sees"
+  },
+  {
+    "tag": "text",
+    "text": "The quote flow asks about the home in pictures, not in heating terms. Safety comes first: the repair flow shows the gas emergency number above the first question. Bookings show only mornings or afternoons the team still has free, and skip bank holidays."
+  },
+  {
+    "img": "cs9-quote.webp",
+    "cap": "The repair flow. Picture answers tell the engineer the fault before they call back."
+  },
+  {
+    "tag": "H2",
+    "text": "What the owner sees"
+  },
+  {
+    "tag": "text",
+    "text": "The admin is built for someone who runs the business from a van. Enquiries come with the answers, the price shown and a map link. Marking a job as booked sends the customer a confirmation and a reminder the evening before."
+  },
+  {
+    "img": "cs9-dashboard.webp",
+    "cap": "The admin dashboard: new enquiries, upcoming visits and where this month's work came from. Demo data."
+  },
+  {
+    "tag": "text",
+    "text": "Service reminders turn one job into a yearly one. When a service or install is marked complete, the customer joins a list. Eleven months later they get an email with a button that opens the booking form with their details filled in. Owners can import their existing customers from a spreadsheet on day one."
+  },
+  {
+    "img": "cs9-reminders.webp",
+    "cap": "Service reminders. The warning at the top appears until the client's email sending is set up, so nobody assumes reminders are going out when they aren't."
+  },
+  {
+    "tag": "H2",
+    "text": "Changes without an agency"
+  },
+  {
+    "tag": "text",
+    "text": "Prices, products, FAQs, reviews and photos all live in the admin. Brand settings offer eight ready-made colour sets, and warn if a custom colour is too light to read. Turning off a service removes it from menus, quotes, FAQs and the sitemap at once."
+  },
+  {
+    "tag": "H1",
+    "text": "Sales as a product"
+  },
+  {
+    "tag": "H2",
+    "text": "The fastest way to sell a website is to show someone theirs"
+  },
+  {
+    "tag": "text",
+    "text": "Owners of small trade businesses don't read feature lists. So the sales step I designed is a preview: I enter a prospect's name, number, area, colours and services, and they get a link to the whole site as if it were already theirs."
+  },
+  {
+    "img": "cs9-preview-edit.webp",
+    "cap": "Creating a preview. Prices can be set to theirs so the quotes look real. Demo data."
+  },
+  {
+    "compare": [
+      "Demo brand: the base site, Hearthwell, a made-up company",
+      "Prospect preview: the same site, with a prospect's name, phone and colours",
+      "cs9-brand-a.webp",
+      "cs9-brand-b.webp"
+    ]
+  },
+  {
+    "tag": "text",
+    "text": "Previews are safe to send. Nothing a visitor submits is saved or emailed, search engines are told to ignore them, and each one lives on its own address. Prospects can also ask for one from the sales page, and their request lands in the same list."
+  },
+  {
+    "img": "cs9-previews.webp",
+    "cap": "The sales pipeline lives in the product's admin: requested, draft, sent, replied, won or lost, with views per preview. Opening a link from the admin doesn't count as a view. Demo data."
+  },
+  {
+    "dd": "I put the pipeline inside the product, not in a CRM. The preview, its status and whether the prospect opened it sit in one row. Views tell me when to follow up, and the same code that makes a preview later becomes the client's real site."
+  },
+  {
+    "tag": "H1",
+    "text": "Business strategy"
+  },
+  {
+    "tag": "H2",
+    "text": "Win on proof, keep clients with repeat work"
+  },
+  {
+    "tag": "text",
+    "text": "The business has to work for a solo founder: low cost to win a client, low cost to serve one, and a reason for clients to stay that grows every year."
+  },
+  {
+    "item": [
+      "🎯 Who it's for",
+      "UK heating companies with 2 to 15 engineers. Big enough to lose work to missed calls, too small for an in-house web team"
+    ]
+  },
+  {
+    "item": [
+      "💷 Pricing",
+      "£79 a month with a 6-month minimum, or £790 a year paid up front. No set-up fee and no fee per enquiry, so the price doesn't rise as the client gets busier"
+    ]
+  },
+  {
+    "item": [
+      "📈 Launch offer",
+      "The first five businesses pay £590 for the first year. In return they agree to a review and to be shown as an example. Proof is worth more to a new product than ads"
+    ]
+  },
+  {
+    "item": [
+      "🔗 Getting clients",
+      "Outbound free previews and requests from the sales page. A preview takes minutes to make, so I can afford to make one for every prospect"
+    ]
+  },
+  {
+    "item": [
+      "🕰️ Why clients stay",
+      "Service reminders bring back last year's customers. The longer a client stays, the bigger their reminder list and the more repeat work the site books"
+    ]
+  },
+  {
+    "item": [
+      "🎚️ Cost to serve",
+      "Up to 30 minutes of changes a month are included. Everything else is self-serve in the admin, and every client runs the same code"
+    ]
+  },
+  {
+    "tag": "text",
+    "text": "The maths is simple on purpose: each client on the yearly plan is worth £790 a year, so 20 clients is about £15.8k a year in recurring revenue. That's enough to tell whether the model works before investing in automating set-up."
+  },
+  {
+    "dd": "I chose to sell one product to one trade at one price. It gives up the bigger market of \"any small business\", but every preview, FAQ and quote question can be specific, and that is what makes a prospect say \"that's my business\"."
+  },
+  {
+    "tag": "H1",
+    "text": "Success metrics"
+  },
+  {
+    "tag": "text",
+    "text": "It's early, so these are targets, not results. I set them before launch so I can't move the goalposts later. Each one has a decision tied to it."
+  },
+  {
+    "tag": "H2",
+    "text": "Is the sales model working?"
+  },
+  {
+    "item": [
+      "Preview → reply",
+      "Target: 1 in 5 previews sent gets a reply. If it's lower, the preview isn't convincing, so I fix the preview before sending more"
+    ]
+  },
+  {
+    "item": [
+      "Reply → won",
+      "Target: 1 in 3 replies becomes a client. If it's lower, the problem is price or trust, not interest"
+    ]
+  },
+  {
+    "item": [
+      "Launch clients",
+      "Target: all five launch places filled within six months, each with a review I can show"
+    ]
+  },
+  {
+    "tag": "H2",
+    "text": "Is it working for clients?"
+  },
+  {
+    "item": [
+      "Priced enquiries",
+      "Target: more than half of enquiries arrive after the customer has seen a price. This is the core promise: fewer calls that go nowhere"
+    ]
+  },
+  {
+    "item": [
+      "Repeat bookings",
+      "From year two: service reminders bring in bookings every month. This is the reason to stay, so it's the metric I watch most"
+    ]
+  },
+  {
+    "item": [
+      "Renewals",
+      "Target: 9 in 10 clients stay past the 6-month minimum"
+    ]
+  },
+  {
+    "tag": "H2",
+    "text": "Can I afford to run it?"
+  },
+  {
+    "item": [
+      "Time per client",
+      "Target: changes I make stay under the 30 minutes a month included in the price, on average"
+    ]
+  },
+  {
+    "item": [
+      "Set-up time",
+      "Target: a new client goes live in a day using the launch checklist. If it takes longer, set-up is the first thing to automate"
+    ]
+  },
+  {
+    "tag": "H2",
+    "text": "Guardrails"
+  },
+  {
+    "bullets": [
+      "No lost enquiries: every enquiry reaches the client's inbox and admin",
+      "Every client site keeps Lighthouse mobile scores of 95 or more",
+      "No client can ever see another client's data"
+    ]
+  },
+  {
+    "tag": "H1",
+    "text": "Reflection"
+  },
+  {
+    "tag": "text",
+    "text": "Running this end to end changed how I work as a designer. When you also own pricing, support and sales, every feature has a cost you feel. Most of the good decisions here were things I chose not to build yet."
+  },
+  {
+    "tag": "text",
+    "text": "It's also the clearest example of how I like to lead: find the real problem behind the brief, make a few decisions that are hard to reverse with care, write them down, and keep the rest cheap to change."
+  }
 ]
